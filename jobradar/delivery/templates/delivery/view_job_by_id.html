@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JobRadar - View Job By ID</title>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+
+<body>
+
+<center>
+
+    <h1>VIEW JOB BY ID</h1>
+
+    <p>Enter the unique Job ID to view complete job information.</p>
+
+    <hr>
+
+    <form method="GET" action="{% url 'view_job_by_id' %}">
+
+        <label>Enter Job ID:</label>
+
+        <input type="number" name="job_id"
+               placeholder="Enter Job ID" min="1" required>
+
+        <button type="submit">SEARCH JOB</button>
+
+    </form>
+
+    <br>
+
+    {% if error %}
+        <h3>{{ error }}</h3>
+    {% endif %}
+
+    {% if job %}
+
+        <h2>JOB DETAILS</h2>
+
+        <table border="1" cellpadding="12">
+
+            <tr><th>Job ID</th><td>{{ job.id }}</td></tr>
+            <tr><th>Job Title</th><td>{{ job.job_title }}</td></tr>
+            <tr><th>Company</th><td>{{ job.company_name }}</td></tr>
+            <tr><th>Role</th><td>{{ job.job_role }}</td></tr>
+            <tr><th>Employment Type</th><td>{{ job.employment_type }}</td></tr>
+            <tr><th>Experience</th><td>{{ job.experience_required }}</td></tr>
+            <tr><th>Location</th><td>{{ job.job_location }}</td></tr>
+            <tr><th>Salary</th><td>{{ job.salary_package }}</td></tr>
+            <tr><th>Openings</th><td>{{ job.number_of_openings }}</td></tr>
+            <tr><th>Deadline</th><td>{{ job.application_deadline }}</td></tr>
+            <tr><th>Status</th><td>{{ job.job_status }}</td></tr>
+            <tr><th>Skills</th><td>{{ job.required_skills }}</td></tr>
+            <tr><th>Description</th><td>{{ job.job_description }}</td></tr>
+            <tr><th>Apply Link</th><td>
+                <a href="{{ job.apply_link }}" target="_blank">Apply Here</a>
+            </td></tr>
+
+        </table>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'view_manage' %}">BACK TO VIEW / MANAGE</a>
+
+</center>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobRadar - Post New Job</title>
+    
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+
+<body>
+
+    <center>
+
+        <h1>JOBRADAR</h1>
+
+        <h3>Administration | Hiring Dashboard</h3>
+
+        <hr>
+
+        <h2>{% if is_update %}UPDATE JOB NOTIFICATION{% else %}POST A NEW JOB NOTIFICATION{% endif %}</h2>
+
+        <p>Fill in all the details below to publish a new job opportunity for candidates.</p>
+
+        <hr>
+
+        <form method="POST" action="{% if is_update %}{% url 'update_job' job.id %}{% else %}{% url 'add_job' %}{% endif %}">
+            {% csrf_token %}
+
+            <label>Job Title:</label>
+            <input type="text" name="job_title" placeholder="Enter job title" value="{{ job.job_title|default:'' }}" required>
+
+            <label>Company Name:</label>
+            <input type="text" name="company_name" placeholder="Enter company name" value="{{ job.company_name|default:'' }}" required>
+
+            <label>Job Role:</label>
+            <input type="text" name="job_role" placeholder="Enter job role" value="{{ job.job_role|default:'' }}" required>
+
+            <label>Employment Type:</label>
+            <select name="employment_type" required>
+                <option value="">Select Employment Type</option>
+                <option value="Full-Time" {% if job.employment_type == 'Full-Time' %}selected{% endif %}>Full-Time</option>
+                <option value="Part-Time" {% if job.employment_type == 'Part-Time' %}selected{% endif %}>Part-Time</option>
+                <option value="Internship" {% if job.employment_type == 'Internship' %}selected{% endif %}>Internship</option>
+            </select>
+
+            <label>Experience Required:</label>
+            <input type="text" name="experience_required" value="{{ job.experience_required|default:'' }}" required>
+
+            <label>Job Location:</label>
+            <input type="text" name="job_location" placeholder="Enter job location" value="{{ job.job_location|default:'' }}" required>
+
+            <label>Salary / Package:</label>
+            <input type="text" name="salary_package" placeholder="Example: 3-5 LPA" value="{{ job.salary_package|default:'' }}" required>
+
+            <label>Number of Openings:</label>
+            <input type="number" name="number_of_openings" min="1" placeholder="Enter number of openings" value="{{ job.number_of_openings|default:'1' }}" required>
+
+            <label>Application Deadline:</label>
+            <input type="date" name="application_deadline" value="{{ job.application_deadline|date:'Y-m-d' }}" required>
+
+            <label>Job Status:</label>
+            <select name="job_status" required>
+                <option value="">Select Job Status</option>
+                <option value="Active" {% if job.job_status == 'Active' %}selected{% endif %}>Active</option>
+                <option value="Closed" {% if job.job_status == 'Closed' %}selected{% endif %}>Closed</option>
+            </select>
+
+           <label>Required Skills:</label>
+<textarea name="required_skills" rows="4"
+    placeholder="Enter required skills" required>{{ job.required_skills|default:'' }}</textarea>
+
+<label>Apply Link:</label>
+<input type="url" name="apply_link"
+    placeholder="Enter application URL" value="{{ job.apply_link|default:'' }}" required>
+
+<label>Company Logo / Banner URL:</label>
+<input type="url" name="company_logo"
+    placeholder="Enter company logo or banner URL" value="{{ job.company_logo|default:'' }}">
+
+<label>Job Description:</label>
+<textarea name="job_description" rows="6"
+    placeholder="Enter complete job description" required>{{ job.job_description|default:'' }}</textarea>
+
+<br>
+
+<button type="submit">{% if is_update %}UPDATE JOB NOTIFICATION{% else %}POST JOB NOTIFICATION{% endif %}</button>
+
+<button type="reset">CANCEL</button>
+
+<br><br>
+
+<a href="{% url 'admin_home' %}">
+    BACK TO ADMIN DASHBOARD
+</a>

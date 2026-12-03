@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobRadar - Job Details</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+
+<body>
+
+    <center>
+
+        <h1>JOBRADAR</h1>
+
+        <h2>Complete Job Information</h2>
+
+        {% if job.company_logo %}
+            <img src="{{ job.company_logo }}"
+                 width="100"
+                 height="100"
+                 alt="Company Logo">
+        {% endif %}
+
+        <h2>{{ job.job_title }}</h2>
+
+        <h3>{{ job.company_name }}</h3>
+
+        <hr>
+
+        <!-- JOB INFORMATION -->
+
+        <h2>Job Information</h2>
+
+        <table border="1" cellpadding="12" cellspacing="0">
+
+            <tr>
+                <th>Job ID</th>
+                <td>{{ job.id }}</td>
+            </tr>
+
+            <tr>
+                <th>Job Title</th>
+                <td>{{ job.job_title }}</td>
+            </tr>
+
+            <tr>
+                <th>Company Name</th>
+                <td>{{ job.company_name }}</td>
+            </tr>
+
+            <tr>
+                <th>Job Role</th>
+                <td>{{ job.job_role }}</td>
+            </tr>
+
+            <tr>
+                <th>Employment Type</th>
+                <td>{{ job.employment_type }}</td>
+            </tr>
+
+            <tr>
+                <th>Experience Required</th>
+                <td>{{ job.experience_required }}</td>
+            </tr>
+
+            <tr>
+                <th>Job Location</th>
+                <td>{{ job.job_location }}</td>
+            </tr>
+
+            <tr>
+                <th>Salary Package</th>
+                <td>{{ job.salary_package }}</td>
+            </tr>
+
+            <tr>
+                <th>Number of Openings</th>
+                <td>{{ job.number_of_openings }}</td>
+            </tr>
+
+            <tr>
+                <th>Application Deadline</th>
+                <td>{{ job.application_deadline|default:"Ongoing" }}</td>
+            </tr>
+
+            <tr>
+                <th>Required Skills</th>
+                <td>{{ job.required_skills }}</td>
+            </tr>
+
+            <tr>
+                <th>Job Status</th>
+                <td>{{ job.job_status }}</td>
+            </tr>
+
+            <tr>
+                <th>Posted Date</th>
+                <td>{{ job.posted_date|date:"d M Y" }}</td>
+            </tr>
+
+        </table>
+
+        <br>
+
+        <!-- JOB DESCRIPTION -->
+
+        <h2>Job Description</h2>
+
+        <p>{{ job.job_description|linebreaksbr }}</p>
+
+        <hr>
+
+        <!-- APPLY BUTTON -->
+
+        {% if job.apply_link %}
+
+            <a href="{{ job.apply_link }}" target="_blank">
+                APPLY NOW
+            </a>
+
+        {% else %}
+
+            <p>Application link is not available.</p>
+
+        {% endif %}
+
+        <br><br>
+
+        <!-- BACK BUTTON -->
+
+        <a href="{% url 'jobseeker_home' %}">
+            BACK TO JOB SEEKER DASHBOARD
+        </a>
+
+    </center>
+
+</body>
+
+</html>

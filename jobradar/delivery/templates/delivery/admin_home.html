@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobRadar - Admin Dashboard</title>
+    
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+
+<body>
+
+    <center>
+
+        <h1>JOBRADAR</h1>
+
+        <h3>Administration | Hiring Dashboard</h3>
+
+        <hr>
+
+        <h2>Welcome Admin!</h2>
+
+        <p>Manage your hiring activities and job notifications here.</p>
+
+        <hr>
+
+        <h2>Dashboard Overview</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>TOTAL JOBS POSTED</th>
+                    <th>ACTIVE JOB OPENINGS</th>
+                    <th>APPLICATIONS RECEIVED</th>
+                </tr>
+            </thead>
+           
+            <tbody>
+                <tr>
+                    <td>{{ total_jobs }}</td>
+                    <td>{{ active_job_openings }}</td>
+                    <td>120</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <hr>
+
+        <h2>Manage Hiring Drive</h2>
+        
+        <hr>
+
+        <table border="1" cellpadding="15">
+
+            <tr>
+                <th>Feature</th>
+                <th>Action</th>
+            </tr>
+
+            <tr>
+                <td>Post a New Job</td>
+                <td><a href="{% url 'open_add_job' %}">POST A NEW JOB</a>
+            </tr>
+
+            <tr>
+                <td>Show All Jobs</td>
+                <td><a href="{% url 'show_job' %}">VIEW JOBS</a></td>
+            </tr>
+
+            <tr>
+                <td>Job Notifications</td>
+                <td><a href="#">MANAGE NOTIFICATIONS</a></td>
+            </tr>
+
+            <tr>
+                <td>Applications</td>
+                <td><a href="#">VIEW APPLICATIONS</a></td>
+            </tr>
+
+            <tr>
+                <td>View Candidates Applications</td>
+                <td><a href="#">VIEW CANDIDATES</a></td>
+            </tr>
+
+        </table>
+
+        <hr>
+
+        <h3>Administration</h3>
+
+        <p>Manage job postings, hiring drives and candidate applications.</p>
+
+        <br>
+
+        <a href="{% url 'admin_logout' %}">LOGOUT</a>
+
+        <hr>
+
+        <p>Copyright © 2026 JobRadar. All Rights Reserved.</p>
+
+    </center>
+
+</body>
+
+</html>

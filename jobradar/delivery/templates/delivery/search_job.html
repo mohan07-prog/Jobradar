@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JobRadar - Search Jobs</title>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+
+<body>
+
+<center>
+
+    <h1>SEARCH JOBS</h1>
+
+    <p>Find jobs using job title, company name, role or skills.</p>
+
+    <hr>
+
+    <form method="GET" action="{% url 'search_jobs' %}">
+
+        <input type="text" name="q"
+               placeholder="Search jobs..."
+               value="{{ query }}" required>
+
+        <button type="submit">SEARCH</button>
+
+    </form>
+
+    <hr>
+
+    <h2>SEARCH RESULTS</h2>
+
+    {% if query %}
+
+        {% for job in jobs %}
+
+            <table border="1" cellpadding="12">
+
+                <tr>
+                    <th>Job ID</th>
+                    <td>{{ job.id }}</td>
+                </tr>
+
+                <tr>
+                    <th>Job Title</th>
+                    <td>{{ job.job_title }}</td>
+                </tr>
+
+                <tr>
+                    <th>Company</th>
+                    <td>{{ job.company_name }}</td>
+                </tr>
+
+                <tr>
+                    <th>Role</th>
+                    <td>{{ job.job_role }}</td>
+                </tr>
+
+                <tr>
+                    <th>Location</th>
+                    <td>{{ job.job_location }}</td>
+                </tr>
+
+                <tr>
+                    <th>Skills</th>
+                    <td>{{ job.required_skills }}</td>
+                </tr>
+
+            </table>
+
+            <br>
+
+        {% empty %}
+
+            <h3>No matching jobs found!</h3>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Enter a keyword to search for jobs.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'view_manage' %}">BACK TO VIEW / MANAGE</a>
+
+</center>
+
+</body>
+</html>

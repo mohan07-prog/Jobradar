@@ -1,0 +1,4 @@
+{
+    "requestflow.rootDirectory": ".requestsflow",
+    "python.defaultInterpreterPath": "${workspaceFolder}/myenv/Scripts/python.exe"
+}

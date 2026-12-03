@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobRadar - Sign Up</title>
+    
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+
+<body>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <h3>CREATE ACCOUNT</h3>
+
+        Username
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        Password
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        Email
+        <input type="email" name="email" placeholder="Enter email address" required>
+
+        Mobile
+        <input type="tel" name="mobile" placeholder="Enter mobile number" required>
+
+        Address
+        <textarea name="address" placeholder="Enter your address" required></textarea>
+
+        <button type="submit">SIGN UP</button>
+
+        <button type="reset">CANCEL</button>
+
+    </form>
+
+</body>
+</html>

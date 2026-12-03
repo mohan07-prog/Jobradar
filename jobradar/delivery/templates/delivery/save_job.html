@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobRadar - Saved Jobs</title>
+    
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>JOBRADAR</h1>
+        <h2>My Saved Jobs</h2>
+        <p>Your bookmarked job opportunities are listed here.</p>
+
+        <a href="{% url 'jobseeker_home' %}">Back to Dashboard</a>
+        <a href="{% url 'jobseeker_logout' %}">Logout</a>
+    </header>
+
+    <main>
+        <h2>Saved Job Opportunities</h2>
+
+        {% if saved_jobs %}
+
+            <table border="1" cellpadding="12" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Job Role</th>
+                        <th>Location</th>
+                        <th>Employment Type</th>
+                        <th>Salary</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for saved in saved_jobs %}
+                    <tr>
+                        <td>{{ saved.job.company_name }}</td>
+                        <td>{{ saved.job.job_title }}</td>
+                        <td>{{ saved.job.job_role }}</td>
+                        <td>{{ saved.job.job_location }}</td>
+                        <td>{{ saved.job.employment_type }}</td>
+                        <td>{{ saved.job.salary_package }}</td>
+
+                        <td>
+                            <a href="{% url 'view_job_details' saved.job.id %}">
+                                View Details
+                            </a>
+
+                            {% if saved.job.apply_link %}
+                                <a href="{{ saved.job.apply_link }}" target="_blank">
+                                    Apply Now
+                                </a>
+                            {% endif %}
+
+                            <form method="POST"
+                                  action="{% url 'remove_saved_job' saved.id %}">
+                                {% csrf_token %}
+                                <button type="submit">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+
+            <h3>No Saved Jobs Found!</h3>
+            <p>You haven't saved any jobs yet.</p>
+            <a href="{% url 'jobseeker_home' %}">Explore Jobs</a>
+
+        {% endif %}
+    </main>
+
+</body>
+</html>

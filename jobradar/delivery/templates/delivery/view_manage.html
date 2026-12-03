@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobRadar | View & Manage</title>
+    
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">JOBRADAR</div>
+
+        <div class="header-right">
+            Administration | Functionalities Dashboard
+        </div>
+
+    </header>
+
+
+    <div class="container">
+
+        <!-- PAGE HEADING -->
+
+        <div class="heading">
+
+            <h1>VIEW / MANAGE FUNCTIONALITIES</h1>
+
+            <p>
+                Explore and manage all JobRadar functionalities.
+                <br>
+                A centralized platform for administrators and job seekers.
+            </p>
+
+        </div>
+
+
+        <!-- ADMIN FUNCTIONALITIES -->
+
+        <h2 class="section-title">01. Admin Functionalities</h2>
+
+        <div class="function-grid">
+
+
+            <!-- ADD JOB -->
+
+            <div class="function-card">
+
+                <div class="icon">➕</div>
+
+                <h3>Add New Job</h3>
+
+                <p>
+                    Publish new job notifications by entering company
+                    information, job requirements, salary and application details.
+                </p>
+
+                <span class="status">AVAILABLE</span>
+
+                <br>
+
+                <a href="{% url 'open_add_job' %}" class="card-link">
+                    POST NEW JOB →
+                </a>
+
+            </div>
+
+
+            <!-- VIEW JOBS -->
+
+            <div class="function-card">
+
+                <div class="icon">📋</div>
+
+                <h3>View All Jobs</h3>
+
+                <p>
+                    View all published job notifications with company,
+                    job role, location, salary and other information.
+                </p>
+
+                <span class="status">AVAILABLE</span>
+
+                <br>
+
+                <a href="{% url 'show_job' %}" class="card-link">
+                    VIEW ALL JOBS →
+                </a>
+
+            </div>
+
+
+
+            <!-- VIEW JOB BY ID -->
+
+            <div class="function-card">
+
+            <div class="icon">🔍</div>
+
+                <h3>View Job by ID</h3>
+
+                <p>
+                Find a specific job notification using its unique
+                job identification number.
+                </p>
+
+                <span class="status">AVAILABLE</span>
+
+                <br>
+
+                <a href="{% url 'view_job_by_id' %}" class="card-link">
+                VIEW JOB BY ID →
+                </a>
+
+            </div>
+
+            <!-- UPDATE JOB -->
+
+            <div class="function-card">
+
+                <div class="icon">✏️</div>
+
+                <h3>Update Job</h3>
+
+                <p>
+                    Modify existing job details such as title, company,
+                    required skills, salary and application deadline.
+                </p>
+
+                <span class="status">AVAILABLE</span>
+
+                <br>
+
+                <a href="{% url 'show_job' %}" class="card-link">
+                    UPDATE JOBS →
+                </a>
+
+            </div>
+
+
+            <!-- DELETE JOB -->
+
+            <div class="function-card">
+
+                <div class="icon">🗑️</div>
+
+                <h3>Delete Job</h3>
+
+                <p>
+                    Remove expired, cancelled or unwanted job
+                    notifications from the database.
+                </p>
+
+                <span class="status">AVAILABLE</span>
+
+                <br>
+
+                <a href="{% url 'show_job' %}" class="card-link">
+
+                    DELETE JOBS →
+                </a>
+
+            </div>
+
+
+            <!-- SEARCH JOB -->
+            <div class="function-card">
+
+                <div class="icon">🗑️</div>
+
+                <h3>Search Jobs</h3>
+
+                <p>
+                    Search job notifications using job titles, 
+                    company names and relevant keywords.
+                </p>
+
+                <span class="status available">AVAILABLE</span>
+
+                <br>
+
+                <a href="{% url 'search_jobs' %}" class="card-link">
+
+                    SEARCH JOBS →
+                </a>
+
+            </div>
+
+
+            <!-- FILTER JOBS -->
+
+            <div class="function-card">
+
+                <div class="icon">⚙️</div>
+
+                <h3>Filter Jobs</h3>
+
+                <p>
+                    Filter job notifications according to location,
+                    experience, employment type and job status.
+                </p>
+
+                <span class="status planned">COMING SOON</span>
+
+            </div>
+
+
+            <!-- MANAGE OPENINGS -->
+
+            <div class="function-card">
+
+                <div class="icon">📊</div>
+
+                <h3>Manage Openings</h3>
+
+                <p>
+                    Monitor the number of available vacancies
+                    and manage company hiring requirements.
+                </p>
+
+                <span class="status planned">COMING SOON</span>
+
+            </div>
+
+
+            <!-- JOB DASHBOARD -->
+
+            <div class="function-card">
+
+                <div class="icon">📈</div>
+
+                <h3>Hiring Analytics</h3>
+
+                <p>
+                    Analyze total jobs, active jobs, closed jobs,
+                    company hiring and available vacancies.
+                </p>
+
+                <span class="status planned">COMING SOON</span>
+
+            </div>
+
+
+            <!-- UNIQUE FEATURE -->
+
+            <div class="function-card featured">
+
+                <div class="icon">🧠</div>
+
+                <h3>JobRadar Intelligence Hub</h3>
+
+                <p>
+                    Analyze job quality, monitor application deadlines,
+                    identify trending skills and discover hiring insights.
+                </p>
+
+                <span class="status planned">COMING SOON</span>
+
+                <br>
+
+                <a href="#" class="card-link">
+                    EXPLORE INTELLIGENCE →
+                </a>
+
+            </div>
+
+
+            <!-- EXPIRY DETECTION -->
+
+            <div class="function-card featured">
+
+                <div class="icon">⏳</div>
+
+                <h3>Smart Expiry Detection</h3>
+
+                <p>
+                    Identify jobs approaching their application deadlines
+                    and detect expired job notifications automatically.
+                </p>
+
+                <span class="status planned">COMING SOON</span>
+
+            </div>
+
+
+            <!-- DUPLICATE DETECTION -->
+
+            <div class="function-card featured">
+
+                <div class="icon">🛡️</div>
+
+                <h3>Duplicate Job Detection</h3>
+
+                <p>
+                    Identify potentially repeated job notifications
+                    and help maintain accurate job listings.
+                </p>
+
+                <span class="status planned">COMING SOON</span>
+
+            </div>
+
+        </div>
+
+        <!-- ABOUT JOBRADAR -->
+
+        <div class="info-panel">
+
+            <h2>About JobRadar</h2>
+
+            <p>
+                JobRadar is a Job Notification Tracker designed to
+                connect job seekers with employment opportunities.
+
+                Administrators can publish, view, update and manage
+                job notifications.
+
+                Job seekers can explore opportunities, review job
+                requirements and access application links.
+
+                With intelligent features such as Smart Skill Matching,
+                Resume Analysis and JobRadar Intelligence Hub,
+                the platform aims to make job discovery easier and more efficient.
+            </p>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="buttons">
+
+            <a href="{% url 'admin_home' %}" class="btn gold-btn">
+                BACK TO ADMIN DASHBOARD
+            </a>
+
+            <a href="{% url 'show_job' %}" class="btn dark-btn">
+                MANAGE JOB NOTIFICATIONS
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 JOBRADAR | Job Notification Tracker
+
+    </footer>
+
+</body>
+
+</html>

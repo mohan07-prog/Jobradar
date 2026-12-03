@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobRadar - Signin</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+</head>
+
+<body>
+
+
+<div class="container">
+
+    <h2>JOBRADAR SIGN IN</h2>
+
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form action="{% url 'signin' %}" method="POST">
+
+        {% csrf_token %}
+
+        <label>Username:</label>
+
+        <input type="text" name="username"
+        placeholder="Enter your username" required>
+
+        <label>Password:</label>
+
+        <input type="password" name="password"
+        placeholder="Enter your password" required>
+
+        <button type="submit">SIGN IN</button>
+
+        <button type="reset">CANCEL</button>
+
+    </form>
+
+    <p>
+        New user?
+        <a href="{% url 'open_signup' %}">Signup</a>
+    </p>
+
+    <a href="/" class="home">Back to Home</a>
+
+</div>
+
+
+</body>
+
+</html>

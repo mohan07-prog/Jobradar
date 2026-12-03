@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOBRADAR\</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=2">
+
+
+</head>
+
+<body>
+
+
+<center>
+
+    <h1>Welcome To JOBRADAR</h1>
+
+    <p>- Where You Meet Your First Job</p>
+
+    <h5>If New User:</h5>
+
+    <a href="open_signup">Signup</a>
+
+    <h5>If Existing User:</h5>
+
+    <a href="{% url 'open_signin' %}">Signin</a>
+
+</center>
+
+</body>
+
+</html>
