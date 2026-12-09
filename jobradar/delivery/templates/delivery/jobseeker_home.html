@@ -34,7 +34,7 @@
 
             <a href="{% url 'saved_jobs' %}">SAVED JOBS</a>
 
-            <a href="#">MY APPLICATIONS</a>
+            <a href="{% url 'my_applications' %}">MY APPLICATIONS</a>
 
             <a href="{% url 'jobseeker_logout' %}" class="logout">
                 LOG OUT
@@ -183,14 +183,11 @@
                     <td>
 
                         {% if job.company_logo %}
-
                             <img src="{{ job.company_logo }}"
-                                 alt="Company Logo">
-
+                                 alt="{{ job.company_name }} Logo"
+                                 class="logo-thumb">
                         {% else %}
-
-                            -
-
+                            <span>No Logo</span>
                         {% endif %}
 
                     </td>
@@ -258,11 +255,15 @@
                             <button type="submit" class="save">Save Job</button>
                         </form>
                         <!-- APPLY NOW BUTTON -->
-                        <a href="{{ job.apply_link }}"
-                            target="_blank"
-                        class="apply">
-                            Apply Now
-                        </a>
+                        {% if job.apply_link %}
+                        <form method="POST"
+                              action="{% url 'apply_for_job' job.id %}"
+                              target="_blank"
+                              class="save-job-form">
+                            {% csrf_token %}
+                            <button type="submit" class="save">Apply Now</button>
+                        </form>
+                        {% endif %}
 
                     </td>
                 </tr>

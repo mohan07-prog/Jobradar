@@ -321,6 +321,120 @@ body > center > h3,
     color: var(--primary);
 }
 
+body.landing-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: clamp(18px, 5vw, 64px);
+    background:
+        radial-gradient(ellipse at 10% 100%, rgba(8, 126, 131, 0.18), transparent 34rem),
+        #e9f0f2;
+}
+
+.landing-hero {
+    display: flex;
+    width: min(100%, 1440px);
+    min-height: min(760px, calc(100vh - 64px));
+    align-items: center;
+    overflow: hidden;
+    padding: clamp(32px, 8vw, 112px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 28px;
+    background-color: #183b4b;
+    background-image:
+        linear-gradient(90deg, rgba(15, 43, 56, 0.98) 0%, rgba(15, 43, 56, 0.92) 42%, rgba(15, 43, 56, 0.2) 100%),
+        url("jobradar-hero.svg");
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 30px 80px rgba(24, 48, 65, 0.22);
+}
+
+.landing-content {
+    width: min(100%, 600px);
+}
+
+.landing-brand {
+    display: inline-block;
+    margin-bottom: clamp(48px, 9vh, 100px);
+    color: #fff;
+    font: 800 1.3rem 'Manrope', 'Segoe UI', sans-serif;
+    letter-spacing: 0.08em;
+}
+
+.landing-brand span {
+    color: #77d2c8;
+}
+
+.landing-eyebrow {
+    margin-bottom: 16px;
+    color: #91ded3;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.landing-content h1 {
+    max-width: 590px;
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: clamp(2.7rem, 6vw, 5rem);
+    letter-spacing: -0.06em;
+}
+
+.landing-description {
+    max-width: 490px;
+    margin-bottom: 30px;
+    color: rgba(240, 248, 249, 0.82);
+    font-size: clamp(1rem, 1.7vw, 1.12rem);
+}
+
+.landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.landing-actions a {
+    display: inline-flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 21px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.landing-actions .landing-primary {
+    background: #75d1c5;
+    color: #123b45;
+}
+
+.landing-actions .landing-primary:hover {
+    background: #91e0d5;
+    color: #123b45;
+    transform: translateY(-2px);
+}
+
+.landing-actions .landing-secondary {
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.landing-actions .landing-secondary:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.landing-note {
+    margin: 25px 0 0;
+    color: rgba(240, 248, 249, 0.68);
+    font-size: 0.88rem;
+}
+
 body > center > form {
     width: min(100%, 720px);
     margin: 24px auto;
@@ -466,7 +580,7 @@ body > center > a:hover,
     font-size: 0.75rem;
 }
 
-.operation .save-job-form {
+.save-job-form {
     display: block;
     margin: 5px 0;
     padding: 0;
@@ -476,9 +590,9 @@ body > center > a:hover,
     box-shadow: none;
 }
 
-.operation .save-job-form button {
+.save-job-form button,
+.save-job-action {
     display: block;
-    width: 100%;
     min-height: 42px;
     margin: 0;
     padding: 8px 11px;
@@ -487,11 +601,19 @@ body > center > a:hover,
     background: var(--primary);
     box-shadow: 0 6px 15px rgba(8, 126, 131, 0.14);
     color: #fff;
-    font-size: 0.75rem;
+    font: 700 0.75rem 'DM Sans', 'Segoe UI', sans-serif;
+    text-align: center;
+    text-decoration: none;
 }
 
-.operation .save-job-form button:hover {
+.operation .save-job-form button {
+    width: 100%;
+}
+
+.save-job-form button:hover,
+.save-job-action:hover {
     background: var(--primary-dark);
+    color: #fff;
 }
 
 .operation .apply {
@@ -702,6 +824,24 @@ footer p {
 @media (max-width: 760px) {
     body {
         padding: 24px 14px;
+    }
+
+    body.landing-page {
+        padding: 14px;
+    }
+
+    .landing-hero {
+        min-height: min(760px, calc(100vh - 28px));
+        padding: 30px 24px;
+        border-radius: 20px;
+        background-image:
+            linear-gradient(90deg, rgba(15, 43, 56, 0.96), rgba(15, 43, 56, 0.72)),
+            url("jobradar-hero.svg");
+        background-position: 58% center;
+    }
+
+    .landing-brand {
+        margin-bottom: clamp(54px, 11vh, 90px);
     }
 
     body > center {

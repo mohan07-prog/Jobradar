@@ -23,7 +23,7 @@
             <img src="{{ job.company_logo }}"
                  width="100"
                  height="100"
-                 alt="Company Logo">
+                 alt="{{ job.company_name }} Logo">
         {% endif %}
 
         <h2>{{ job.job_title }}</h2>
@@ -118,15 +118,16 @@
         <!-- APPLY BUTTON -->
 
         {% if job.apply_link %}
+            <form method="POST" action="{% url 'apply_for_job' job.id %}">
+            {% csrf_token %}
 
-            <a href="{{ job.apply_link }}" target="_blank">
+            <button type="submit" class="apply">
                 APPLY NOW
-            </a>
-
+            </button>
+        </form>
+        
         {% else %}
-
             <p>Application link is not available.</p>
-
         {% endif %}
 
         <br><br>

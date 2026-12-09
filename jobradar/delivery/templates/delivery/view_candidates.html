@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobRadar | View Candidates</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <center>
+
+        <h1>JOBRADAR</h1>
+
+        <h2>Candidate Information</h2>
+
+        <p>Admin Panel | Candidate Management</p>
+
+        <a href="{% url 'view_manage' %}">
+            Back to Manage Hiring Drive
+        </a>
+
+    </center>
+
+    <hr>
+
+    <h2>Applied Candidates</h2>
+
+    {% if candidates %}
+
+    <table border="1" cellpadding="12" cellspacing="0" width="100%">
+
+        <tr>
+            <th>Candidate ID</th>
+            <th>Candidate Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Address</th>
+            <th>Applied Job</th>
+            <th>Company</th>
+            <th>Applied Date</th>
+        </tr>
+
+        {% for candidate in candidates %}
+
+        <tr>
+
+            <td>{{ candidate.jobseeker.id }}</td>
+
+            <td>{{ candidate.jobseeker.username }}</td>
+
+            <td>{{ candidate.jobseeker.email }}</td>
+
+            <td>{{ candidate.jobseeker.mobile }}</td>
+
+            <td>{{ candidate.jobseeker.address }}</td>
+
+            <td>{{ candidate.job.job_title }}</td>
+
+            <td>{{ candidate.job.company_name }}</td>
+
+            <td>{{ candidate.applied_date|date:"d M Y" }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <center>
+        <h3>No Candidates Found!</h3>
+        <p>Candidate information will appear after job seekers apply.</p>
+    </center>
+
+    {% endif %}
+
+</body>
+</html>

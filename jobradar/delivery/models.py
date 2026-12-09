@@ -98,3 +98,33 @@ class SavedJob(models.Model):
 
     def __str__(self):
         return self.job.job_title
+
+
+class JobApplication(models.Model):
+    STATUS_CHOICES = (
+        ('Applied', 'Applied'),
+        ('In Review', 'In Review'),
+        ('Shortlisted', 'Shortlisted'),
+        ('Rejected', 'Rejected'),
+    )
+
+    jobseeker = models.ForeignKey(
+        customer,
+        on_delete=models.CASCADE
+    )
+    job = models.ForeignKey(
+        JobNotification,
+        on_delete=models.CASCADE
+    )
+    applied_date = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='Applied'
+    )
+
+    class Meta:
+        unique_together = ('jobseeker', 'job')
+
+    def __str__(self):
+        return f"{self.jobseeker.username} - {self.job.job_title}"

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>JobRadar | Manage Notifications</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <center>
+        <h1>JOBRADAR</h1>
+        <h2>Manage Job Notifications</h2>
+        <a href="{% url 'view_manage' %}">Back to Manage Dashboard</a>
+    </center>
+
+    <hr>
+
+    <h2>All Posted Job Notifications</h2>
+
+    <table border="1" cellpadding="12" cellspacing="0" width="100%">
+
+        <tr>
+            <th>Job ID</th>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for job in jobs %}
+
+        <tr>
+            <td>{{ job.id }}</td>
+            <td>{{ job.company_name }}</td>
+            <td>{{ job.job_title }}</td>
+            <td>{{ job.job_location }}</td>
+            <td>{{ job.job_status }}</td>
+
+            <td>
+                <a href="{% url 'open_update_job' job.id %}">Update</a>
+
+                |
+
+                <a href="{% url 'delete_job' job.id %}">Delete</a>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6">No job notifications available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

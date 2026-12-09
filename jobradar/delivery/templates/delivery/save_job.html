@@ -50,18 +50,23 @@
                         <td>{{ saved.job.salary_package }}</td>
 
                         <td>
-                            <a href="{% url 'view_job_details' saved.job.id %}">
+                            <a href="{% url 'view_job_details' saved.job.id %}" class="save-job-action">
                                 View Details
                             </a>
 
                             {% if saved.job.apply_link %}
-                                <a href="{{ saved.job.apply_link }}" target="_blank">
-                                    Apply Now
-                                </a>
+                                <form method="POST"
+                                      action="{% url 'apply_for_job' saved.job.id %}"
+                                      target="_blank"
+                                      class="save-job-form">
+                                    {% csrf_token %}
+                                    <button type="submit" class="save">Apply Now</button>
+                                </form>
                             {% endif %}
 
                             <form method="POST"
-                                  action="{% url 'remove_saved_job' saved.id %}">
+                                  action="{% url 'remove_saved_job' saved.id %}"
+                                  class="save-job-form">
                                 {% csrf_token %}
                                 <button type="submit">Remove</button>
                             </form>

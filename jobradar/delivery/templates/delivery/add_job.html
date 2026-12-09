@@ -75,9 +75,10 @@
 <input type="url" name="apply_link"
     placeholder="Enter application URL" value="{{ job.apply_link|default:'' }}" required>
 
-<label>Company Logo / Banner URL:</label>
+<label>Company Logo URL (optional)</label>
 <input type="url" name="company_logo"
-    placeholder="Enter company logo or banner URL" value="{{ job.company_logo|default:'' }}">
+       placeholder="Enter a direct image URL for this company's logo"
+       value="{{ job.company_logo|default:'' }}">
 
 <label>Job Description:</label>
 <textarea name="job_description" rows="6"

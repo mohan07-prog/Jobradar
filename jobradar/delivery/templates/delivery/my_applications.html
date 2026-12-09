@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobRadar - My Applications</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>JOBRADAR</h1>
+        <h2>My Applications</h2>
+        <p>Track the jobs you have applied for.</p>
+        <a href="{% url 'jobseeker_home' %}">Back to Dashboard</a>
+        <a href="{% url 'jobseeker_logout' %}">Logout</a>
+    </header>
+
+    <main>
+        {% if applications %}
+            <table border="1" cellpadding="12" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Role</th>
+                        <th>Location</th>
+                        <th>Applied Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td>{{ application.job.company_name }}</td>
+                        <td>{{ application.job.job_title }}</td>
+                        <td>{{ application.job.job_role }}</td>
+                        <td>{{ application.job.job_location }}</td>
+                        <td>{{ application.applied_date|date:"d M Y, h:i A" }}</td>
+                        <td>{{ application.status }}</td>
+                        <td>
+                            <a href="{% url 'view_job_details' application.job.id %}">
+                                View Details
+                            </a>
+                            {% if application.job.apply_link %}
+                            <form method="POST"
+                                  action="{% url 'apply_for_job' application.job.id %}"
+                                  target="_blank"
+                                  class="save-job-form">
+                                {% csrf_token %}
+                                <button type="submit" class="save">Apply Again</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <h3>No Applications Yet</h3>
+            <p>Jobs you apply for will appear here.</p>
+            <a href="{% url 'jobseeker_home' %}">Explore Jobs</a>
+        {% endif %}
+    </main>
+</body>
+</html>

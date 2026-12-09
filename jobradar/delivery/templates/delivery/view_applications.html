@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobRadar | View Applications</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <center>
+        <h1>JOBRADAR</h1>
+        <h2>Received Job Applications</h2>
+        <p>Admin Panel | Manage Applications</p>
+
+        <a href="{% url 'view_manage' %}">Back to Manage Hiring Drive</a>
+    </center>
+
+    <hr>
+
+    <h2>All Applications</h2>
+
+    {% if applications %}
+
+    <table border="1" cellpadding="12" cellspacing="0" width="100%">
+
+        <tr>
+            <th>Application ID</th>
+            <th>Candidate Name</th>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Job Role</th>
+            <th>Applied Date</th>
+        </tr>
+
+        {% for application in applications %}
+
+        <tr>
+            <td>{{ application.id }}</td>
+
+            <td>{{ application.jobseeker.username }}</td>
+
+            <td>{{ application.job.company_name }}</td>
+
+            <td>{{ application.job.job_title }}</td>
+
+            <td>{{ application.job.job_role }}</td>
+
+            <td>{{ application.applied_date|date:"d M Y" }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <center>
+        <h3>No Applications Received Yet!</h3>
+        <p>Applications submitted by job seekers will appear here.</p>
+    </center>
+
+    {% endif %}
+
+</body>
+</html>

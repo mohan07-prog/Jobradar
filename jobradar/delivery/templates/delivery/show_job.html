@@ -66,19 +66,13 @@
                     </td>
 
                     <td>
-
                         {% if job.company_logo %}
-
                             <img src="{{ job.company_logo }}"
-                                 class="logo-thumb"
-                                 alt="{{ job.company_name }} logo">
-
+                                 alt="{{ job.company_name }} Logo"
+                                 class="logo-thumb">
                         {% else %}
-
-                            -
-
+                            <span>No Logo</span>
                         {% endif %}
-
                     </td>
 
                     <td>

@@ -1,6 +1,7 @@
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from .models import SavedJob
+from .models import JobApplication, SavedJob
+from django.contrib import messages
 from django.db.models import Sum
 from django.db.models import Q
 from .models import customer,JobNotification
@@ -361,3 +362,91 @@ def remove_saved_job(request, saved_id):
         saved.delete()
 
     return redirect('saved_jobs')
+
+
+def apply_for_job(request, job_id):
+
+    if not request.session.get('jobseeker_id'):
+        return redirect('open_signin')
+
+    job = get_object_or_404(
+        JobNotification,
+        id=job_id,
+        job_status='Active'
+    )
+
+    user = get_object_or_404(
+        customer,
+        id=request.session['jobseeker_id']
+    )
+
+    if request.method == 'POST':
+
+        if not job.apply_link:
+            messages.error(request, 'Application link is not available.')
+            return redirect('view_job_details', job_id=job.id)
+
+        JobApplication.objects.get_or_create(
+            jobseeker=user,
+            job=job
+        )
+
+        return redirect(job.apply_link)
+
+    return redirect('view_job_details', job_id=job.id)
+
+
+def my_applications(request):
+    if not request.session.get('jobseeker_id'):
+        return redirect('open_signin')
+
+    user = get_object_or_404(
+        customer,
+        id=request.session['jobseeker_id']
+    )
+    applications = JobApplication.objects.filter(
+        jobseeker=user
+    ).select_related('job').order_by('-applied_date')
+
+    return render(request, 'delivery/my_applications.html', {
+        'applications': applications
+    })
+
+def view_applications(request):
+
+    if not request.session.get('is_admin'):
+        return redirect('open_signin')
+
+    applications = JobApplication.objects.select_related(
+        'jobseeker',
+        'job'
+    ).order_by('-applied_date')
+
+    return render(request, 'delivery/view_applications.html', {
+        'applications': applications
+    })
+
+def view_candidates(request):
+
+    if not request.session.get('is_admin'):
+        return redirect('open_signin')
+
+    candidates = JobApplication.objects.select_related(
+        'jobseeker',
+        'job'
+    ).order_by('-applied_date')
+
+    return render(request, 'delivery/view_candidates.html', {
+        'candidates': candidates
+    })
+
+def manage_notifications(request):
+
+    if not request.session.get('is_admin'):
+        return redirect('open_signin')
+
+    jobs = JobNotification.objects.all().order_by('-posted_date')
+
+    return render(request, 'delivery/manage_notifications.html', {
+        'jobs': jobs
+    })
